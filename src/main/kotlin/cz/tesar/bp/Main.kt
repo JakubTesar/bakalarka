@@ -10,8 +10,9 @@ fun main(args: Array<String>) {
             "check" -> DbCheck.run()
             "spotify" -> SpotifyCollector(Config.load()).collect(rest)
             "ytmusic" -> YtMusicCollector(Config.load()).collect()
+            "import" -> Importer(Config.load()).run()
             else -> {
-                println("Usage: check | spotify <playlist>... | ytmusic")
+                println("Usage: check | spotify <playlist>... | ytmusic | import")
                 exitProcess(1)
             }
         }
